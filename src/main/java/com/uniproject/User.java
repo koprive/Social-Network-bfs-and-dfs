@@ -1,29 +1,29 @@
 package com.uniproject;
 import java.util.ArrayList;
-class User{
+public class User{
     public String name;
-    private int id;
-    public int num_of_friends;
-    public ArrayList<Integer> friends_list;
+    private final int userId;
+    public int maxFriends;
+    public ArrayList<Integer> friendsList;
     /**
      * Constructor
      * @param id A unique number to identify the user.
      * @param name The non-unique name by which the user can be accessed.
-     * @param num_of_friends The limit of how many people this person can have added as friends.
+     * @param maxFriends The limit of how many people this person can have added as friends.
      */
-    public User(int id,String name,int num_of_friends) {
-        this.id = id;
+    public User(int id,String name,int maxFriends) {
+        this.userId = id;
         this.name = name;
-        this.num_of_friends = num_of_friends;
-        this.friends_list = new ArrayList<>();
+        this.maxFriends = maxFriends;
+        this.friendsList = new ArrayList<>();
     }
 
     /**
-     * Alters this user's friends_list and adds someone else to it.
+        * Adds another user to this user's friends list.
      * @param friend_id This parameter doesn't have to be a real id.
      */
-    public void add_friend(int friend_id) {
-        this.friends_list.add(friend_id);
+    public void addFriend(int friendId) {
+        this.friendsList.add(friendId);
     }
     /**
      * Handles how print(user object) behaves and overrides the superclass method. It prints out just
@@ -31,6 +31,6 @@ class User{
      */
     @Override
     public String toString(){ 
-        return (name + " , " + friends_list); 
+        return (userId + " : " + name + " , " + friendsList); 
     }
 }
