@@ -5,6 +5,7 @@ public class User{
     private final int userId;
     public int maxFriends;
     public ArrayList<Integer> friendsList;
+    private ArrayList<String> friendslist_to_print;
     /**
      * Constructor
      * @param id A unique number to identify the user.
@@ -31,6 +32,24 @@ public class User{
      */
     @Override
     public String toString(){ 
-        return (userId + " : " + name + " , " + friendsList); 
+        this.friendslist_to_print = new ArrayList<>();
+        for (int id : this.friendsList) {
+            this.friendslist_to_print.add(center(Integer.valueOf(id).toString(),3));
+        }
+        return (center(Integer.valueOf(this.userId).toString(),3) + " | " + center(name,30) + " , " + friendslist_to_print);
     }
+
+    public static String center(String text, int width) {
+    if (text == null) text = "";
+    if (text.length() >= width) 
+        return text;
+    
+    int needed_spaces = width - text.length();
+    // the needed padding left and right
+    int left_spaces = needed_spaces / 2;
+    // left padding 
+    int right_spaces = needed_spaces - left_spaces;
+    //right padding is whatevers left on the other side
+    return " ".repeat(left_spaces) + text + " ".repeat(right_spaces);
+}
 }
