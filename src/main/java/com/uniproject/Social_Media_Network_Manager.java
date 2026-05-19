@@ -27,6 +27,21 @@ final class Social_Media_Network_Manager {
         network.advanceNextUserId();
         return network.getNextUserId() - 1;
     }
+        static int addNewUser(Social_Media_Network network, String name, ArrayList<Integer> addedFriends) {
+        int numOfFriends = addedFriends.size();
+        User user = new User(network.getNextUserId(), name, numOfFriends);
+        network.getUsers().put(network.getNextUserId(), user);
+        for (int personId : addedFriends) {
+            if (personId < network.getNextUserId()) {
+                forceConnect(network, network.getNextUserId(), personId);
+            }
+            else {
+                System.out.println("Person with id " + personId + " does not exist.");
+            }
+        }
+        network.advanceNextUserId();
+        return network.getNextUserId() - 1;
+    }
 
     static void forceConnect(Social_Media_Network network, int id, int id2) {
         network.getUsers().get(id).addFriend(id2);

@@ -1,4 +1,5 @@
 package com.uniproject;
+import java.util.ArrayList;
 import java.util.Map;
 import java.util.Scanner;
 
@@ -9,12 +10,59 @@ public class Social_Media_Graph {
         Social_Media_Network network = new Social_Media_Network();
         Scanner sc = new Scanner(System.in);
         network.initializeDefaultNetwork();
-        int[] added_friends = {34,51,62,53,78,1};
+        ArrayList<Integer> friends_list = new ArrayList<>();
         System.out.println("Choose your username: ");
-        String input = sc.nextLine();
-        int user1 = network.addUser(input,added_friends);
+        String name = sc.nextLine();
+        int num_of_friends = 0;
+        String input;
+        while (true) {
+            if (num_of_friends == 0) {
+                System.out.println("Enter your first friend's id:");
+            } else {
+                System.out.println("Choose another friend to add (0 to stop):");
+            }
+            input = sc.nextLine();
+            
+            if ("0".equals(input)) {
+                if (num_of_friends == 0) {
+                    System.out.println("You must add at at least one friend.");
+                    continue;
+                } else {
+                    System.out.println("Finished list of friends.");
+                    break;
+                }
+            }
+            if (!validate_input(input)) {
+                System.out.println("Invalid input, enter a valid integer.");
+                continue;
+            }
+            
+            int friend_id = Integer.parseInt(input);
+            
+            if (friend_id > network.getNextUserId() - 1 || friend_id<0) {
+                System.out.println("That user does not exist,try again.");
+                continue;
+            }
+            
+            friends_list.add(friend_id);
+            num_of_friends++;
+            
+            if (num_of_friends >= 15) {
+                System.out.println("You cant add any more friends.");
+                break;
+            }
+        }
+        int[] friend_list = new int[friends_list.size()];
+        int count = 0;
+        for (int id : friends_list) {
+            friend_list[count] = id;
+            count++;
+        }
+
+        int user1 = network.addUser(name,friend_list);
+        
         String added_users_to_print = "";
-        for (int id : added_friends) {
+        for (int id : friends_list) {
             added_users_to_print = added_users_to_print + (network.getUsers().get(id).name) + ", ";
         }
         System.out.println("Considering you have added users: " + added_users_to_print + "\nIn the form of id = number of times they appeared; " + "\nThe reccommended people to add for you are: " );
@@ -27,6 +75,15 @@ public class Social_Media_Graph {
         } //Prints out all Users and their respective attributes
 
 
+    }
+
+    public static boolean validate_input(String input){
+        try { 
+            Integer.valueOf(input);
+            return true;            
+        } catch (Exception NumberFormaException) {
+            return false;
+        }
     }
 
 }

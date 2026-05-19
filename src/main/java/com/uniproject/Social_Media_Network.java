@@ -36,6 +36,10 @@ public final class Social_Media_Network{
     public int addUser(String name, int[] addedFriends){
         return Social_Media_Network_Manager.addNewUser(this, name, addedFriends);
     }
+    public int addUser(String name, ArrayList<Integer> addedFriends){
+        return Social_Media_Network_Manager.addNewUser(this, name, addedFriends);
+    }
+
     /**
      * Forces a connection between two users and increases their friend limits.
      * @param id The id of the first user.
